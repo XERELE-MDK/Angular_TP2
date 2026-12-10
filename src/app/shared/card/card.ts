@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-card',
+  standalone: false,
   styleUrl: './card.css',
   templateUrl: './card.html',
 })
