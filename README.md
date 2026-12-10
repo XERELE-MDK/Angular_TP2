@@ -1,37 +1,37 @@
-# SimpleTask — Angular TP 01
+# SimpleTask in NgModules — Angular TP 02
 
-SimpleTask is a small team task tracker built for Angular lab 01 (TP 01). The screen has two
-columns: team members on the left, the selected member's tasks on the right. You can add a task
-(title, summary, due date) and complete it. Tasks are saved in `localStorage`, so they survive a
-page reload.
+This is Angular lab 02 (TP 02): the SimpleTask app from [lab 01](https://github.com/XERELE-MDK/Angular_TP1),
+migrated from standalone components to an NgModule-based architecture. Only the architecture
+changes: the app behaves exactly as before (select a team member, add and complete tasks, tasks
+kept in `localStorage`).
 
 ## What the lab covers
 
-- Standalone components composed through the `imports` array
-- Interpolation `{{ }}`, property binding `[ ]` and event binding `( )`
-- Reactive state with `signal()`, `set()`, `update()` and `computed()`
-- Parent/child communication with `input()`, `input.required()` and `output()`
-- Control flow with `@if` / `@else` and `@for` / `track` / `@empty`
-- A form with `[(ngModel)]` and `(ngSubmit)`
-- Content projection with `<ng-content>` and the `date` pipe (French locale)
-- Shared state in a `@Service()` injected with `inject()`, persisted to `localStorage`
+- The `declarations`, `imports`, `exports`, `providers` and `bootstrap` metadata of `@NgModule`
+- A root `AppModule` started with `platformBrowser().bootstrapModule()`
+- Components converted to `standalone: false` and declared in a module
+- Reading the typical module errors: NG8001, NG8002, NG6007, NG6008
+- A `SharedModule` and a feature module (`TasksModule`) with a minimal public API
+- Standalone components and NgModules working together
 
-## Project structure
+Each exercise has its own commit.
+
+## Module structure
 
 ```
-src/app
-├── app.ts / app.html / app.css      root component App
-├── app.config.ts                    providers (French locale)
-├── models.ts                        UserData, TaskData, NewTaskData
-├── dummy-users.ts                   sample users
-├── header/                          Header
-├── user/                            User (one team member)
-├── shared/card/                     Card (<ng-content> wrapper)
-└── tasks/
-    ├── tasks.ts                     task list of the selected user
-    ├── tasks.service.ts             shared state + localStorage
-    ├── task/                        Task (one task)
-    └── new-task/                    NewTask (add-task dialog)
+src/
+├── main.ts                     platformBrowser().bootstrapModule(AppModule)
+└── app/
+    ├── app-module.ts           AppModule: declares App, Header, User
+    │                           imports BrowserModule, SharedModule, TasksModule
+    ├── shared/
+    │   ├── shared-module.ts    SharedModule: imports and re-exports Card (standalone)
+    │   └── card/
+    └── tasks/
+        ├── tasks-module.ts     TasksModule: declares Tasks, Task, NewTask; exports Tasks only
+        ├── tasks.service.ts    TasksService (@Service(), root injector)
+        ├── task/
+        └── new-task/
 ```
 
 The answers to the lab questions are in [REPONSES.md](REPONSES.md) (in French).
