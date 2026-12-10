@@ -9,13 +9,13 @@ import { User } from './user/user';
 import { Tasks } from './tasks/tasks';
 import { Task } from './tasks/task/task';
 import { NewTask } from './tasks/new-task/new-task';
-import { Card } from './shared/card/card';
+import { SharedModule } from './shared/shared-module';
 
 registerLocaleData(localeFr);
 
 @NgModule({
-  declarations: [App, Header, User, Card, Tasks, Task, NewTask],
-  imports: [BrowserModule, FormsModule],
+  declarations: [App, Header, User, Tasks, Task, NewTask],
+  imports: [BrowserModule, FormsModule, SharedModule],
   providers: [provideBrowserGlobalErrorListeners(), { provide: LOCALE_ID, useValue: 'fr' }],
   bootstrap: [App],
 })
